@@ -343,7 +343,11 @@ void Launcher::init() {
 	prepareSettings();
 	initQtMessageLogging();
 
-	QApplication::setApplicationName(u"TelegramDesktop"_q);
+#ifdef NURSGRAM_CUSTOM_BUILD
+	QApplication::setApplicationName(u"NursGram"_q);
+#else
+	QApplication::setApplicationName(u"NursGram"_q);
+#endif
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 	// fallback session management is useless for tdesktop since it doesn't have
